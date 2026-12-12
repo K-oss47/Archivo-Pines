@@ -1,0 +1,24 @@
+{
+  "name": "archivo-pines",
+  "version": "1.0.0",
+  "description": "Muro de teorías y misterios de Gravity Falls con React y Firebase",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs --serve",
+    "dev": "node build.mjs --serve"
+  },
+  "author": "Kelvin Mercedes",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/oswald": "^5.3.0",
+    "@fontsource/rye": "^5.3.0",
+    "esbuild": "^0.28.2",
+    "firebase": "^13.4.0",
+    "lucide-react": "^1.84.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true
+}

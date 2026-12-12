@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+ function signed(){return request.auth != null;}
+ function txt(v,n){return v is string && v.size()>0 && v.size()<=n;}
+ function author(){return signed() && request.resource.data.uid==request.auth.uid && request.auth.token.email==request.resource.data.author+'@usuarios.archivopines.invalid' && request.resource.data.created==request.time;}
+ match /profiles/{uid}{allow read: if signed() && request.auth.uid==uid; allow create: if signed() && request.auth.uid==uid && request.resource.data.keys().hasOnly(['username','first','last']) && txt(request.resource.data.first,80) && txt(request.resource.data.last,80) && request.auth.token.email==request.resource.data.username+'@usuarios.archivopines.invalid';}
+ match /posts/{id}{allow delete: if signed() && resource.data.uid == request.auth.uid; allow read: if true; allow create: if author() && request.resource.data.keys().hasOnly(['uid','author','created','title','body','cat']) && txt(request.resource.data.title,110) && txt(request.resource.data.body,3000) && request.resource.data.cat in ['Conspiraciones','Celebridades','Coincidencias'];
+ match /comments/{cid}{allow read: if id in ['ovni','relojes','robbie'] || exists(/databases/$(database)/documents/posts/$(id)); allow create: if author() && request.resource.data.keys().hasOnly(['uid','author','created','body']) && txt(request.resource.data.body,700) && (exists(/databases/$(database)/documents/posts/$(id)) || id in ['ovni','relojes','robbie']);}}
+ }}
